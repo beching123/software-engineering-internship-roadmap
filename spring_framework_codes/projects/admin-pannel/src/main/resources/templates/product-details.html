@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#D4141C">
+
+    <title th:text="${product.name()} + ' | Your Store'">Product details</title>
+
+    <!-- Archivo (variable: weight + width). Falls back to system sans-serif if offline. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+
+    <link rel="stylesheet" th:href="@{/css/ui.css}">
+    <link rel="stylesheet" th:href="@{/css/product-details.css}">
+    <script th:src="@{/js/product-details.js}" defer></script>
+</head>
+
+<body>
+
+<div class="topbar">
+    <span>Find products that fit your needs.</span>
+    <a th:href="@{/#products}">Browse the collection</a>
+</div>
+
+<header class="site-header">
+    <div class="site-header-inner">
+
+        <a th:href="@{/}" class="brand" aria-label="Your Store, home">
+            <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
+                <path d="M0 8 8 0h22v30H0Z" fill="#D4141C"/>
+                <circle cx="15" cy="9" r="3" fill="#fff"/>
+            </svg>
+            <span class="brand-name">Your Store</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/#products}">Collection</a>
+        </nav>
+
+        <a th:href="@{/}" class="btn btn-line btn-sm header-back">Back to shop</a>
+
+    </div>
+</header>
+
+<main>
+
+    <div class="product-page">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a th:href="@{/}">Home</a>
+            <span aria-hidden="true">/</span>
+            <a th:href="@{/#products}">Collection</a>
+            <span aria-hidden="true">/</span>
+            <span class="current-page" aria-current="page" th:text="${product.name()}">Product</span>
+        </nav>
+
+        <section class="product-details">
+
+            <!-- Image stage with the hanging price tag -->
+            <div class="stage-wrap">
+                <div class="stage" id="productStage">
+
+                    <img th:src="@{'/' + ${product.imagePath()}}"
+                         th:alt="${product.name()}"
+                         class="stage-image"
+                         id="productImage">
+
+                    <div class="hangtag stage-tag" role="group"
+                         th:attr="aria-label='Price: ' + ${#numbers.formatDecimal(product.price(), 1, 'COMMA', 0, 'POINT')} + ' FCFA'">
+                        <span class="hangtag-string" aria-hidden="true"></span>
+                        <div class="hangtag-card" aria-hidden="true">
+                            <span class="hangtag-currency">FCFA</span>
+                            <span class="hangtag-amount"
+                                  th:text="${#numbers.formatDecimal(product.price(), 1, 'COMMA', 0, 'POINT')}">0</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Product information -->
+            <div class="product-information">
+
+                <p class="product-category">
+                    <span class="dot" aria-hidden="true"></span>
+                    <span th:text="${product.categoryName()}">Category</span>
+                </p>
+
+                <h1 th:text="${product.name()}">Product name</h1>
+
+                <h2 class="sr-only">About this product</h2>
+                <p class="product-description" th:text="${product.description()}">
+                    Product description goes here.
+                </p>
+
+                <dl class="spec-list">
+                    <div class="spec-row">
+                        <dt>Reference</dt>
+                        <dd th:text="'#' + ${product.id()}">#001</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>Category</dt>
+                        <dd th:text="${product.categoryName()}">Category</dd>
+                    </div>
+                </dl>
+
+                <div class="product-actions">
+                    <a th:href="@{/#products}" class="btn btn-red">Explore more products</a>
+                    <button type="button" class="btn btn-line" id="copyLink">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/>
+                            <path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/>
+                        </svg>
+                        <span id="copyLinkLabel">Copy link</span>
+                    </button>
+                </div>
+                <p class="sr-only" role="status" aria-live="polite" id="copyStatus"></p>
+
+            </div>
+
+        </section>
+
+        <!-- More from the same category -->
+        <section class="related-section" th:if="${related != null and !#lists.isEmpty(related)}">
+
+            <div class="related-head">
+                <h2>More from <span th:text="${product.categoryName()}">this category</span></h2>
+                <a th:href="@{/#products}" class="related-all">See the full collection</a>
+            </div>
+
+            <div class="related-grid">
+                <a class="related-card" th:each="item : ${related}" th:href="@{/products/{id}(id=${item.id()})}">
+                    <span class="related-image">
+                        <img th:src="@{'/' + ${item.imagePath()}}" th:alt="${item.name()}" loading="lazy">
+                    </span>
+                    <span class="related-name" th:text="${item.name()}">Product</span>
+                    <span class="related-price">
+                        <span th:text="${#numbers.formatDecimal(item.price(), 1, 'COMMA', 0, 'POINT')}">0</span>
+                        <small>FCFA</small>
+                    </span>
+                </a>
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Closing band -->
+    <section class="closing-section">
+        <div class="closing-container">
+            <h2>Find something you love.</h2>
+            <a th:href="@{/#products}" class="btn btn-white">Explore the collection</a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="page-footer">
+        <span>© <span id="currentYear"></span> <strong>Your Store</strong></span>
+        <span>Thoughtfully selected. Simply presented.</span>
+    </div>
+</footer>
+
+</body>
+</html>

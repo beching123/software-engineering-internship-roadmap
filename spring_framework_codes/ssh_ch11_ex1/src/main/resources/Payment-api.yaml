@@ -1,0 +1,36 @@
+openapi: 3.1.0
+info:
+  title: Payment API
+  version: 1.0.0
+paths:
+  /payments:
+    post:
+      operationId: createPayment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PaymentRequest' }
+      responses:
+        '201':
+          description: Payment created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaymentResponse' }
+components:
+  schemas:
+    PaymentRequest:
+      type: object
+      required: [orderId, amount, currency]
+      properties:
+        orderId: { type: string }
+        amount: { type: number }
+        currency: { type: string }
+    PaymentResponse:
+      type: object
+      properties:
+        paymentId: { type: string }
+        orderId: { type: string }
+        amount: { type: number }
+        currency: { type: string }
+        status: { type: string }

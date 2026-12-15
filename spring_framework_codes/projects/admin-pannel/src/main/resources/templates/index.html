@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#D4141C">
+
+    <title>Your Store | Browse the collection</title>
+    <meta name="description"
+          content="Browse every product with its price and description, search the collection, and open any item for the full details.">
+
+    <!-- Archivo (variable: weight + width). Falls back to system sans-serif if offline. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+
+<body>
+
+<!-- ================= ANNOUNCEMENT BAR ================= -->
+<div class="announcement-bar">
+    <p>Find products that fit your needs.</p>
+    <a href="#collection" class="announcement-link">Browse the collection</a>
+</div>
+
+
+<!-- ================= MAIN HEADER ================= -->
+<header class="site-header">
+
+    <div class="header-container">
+
+        <!-- Brand -->
+        <a th:href="@{/}" class="brand" aria-label="Your Store homepage">
+            <span class="brand-icon" aria-hidden="true"></span>
+
+            <span class="brand-name">
+                <span>Your</span>
+                <span>Store</span>
+            </span>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="main-navigation" aria-label="Main navigation">
+            <a href="#collection">Shop</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <!-- Header utilities -->
+        <div class="header-utilities">
+
+            <form class="search-form" role="search"
+                  onsubmit="return false;">
+
+                <label for="productSearch" class="visually-hidden">
+                    Search products
+                </label>
+
+                <input
+                        type="search"
+                        id="productSearch"
+                        placeholder="Search products"
+                        autocomplete="off"
+                >
+
+                <button type="submit"
+                        class="search-button"
+                        aria-label="Search products">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2.2"
+                         aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 5 5"></path>
+                    </svg>
+                </button>
+
+            </form>
+
+            <a th:href="@{/login}"
+               class="admin-link"
+               aria-label="Administrator login"
+               title="Administrator login">
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     aria-hidden="true">
+                    <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                    <path d="M8 8h8M8 12h8M8 16h5"></path>
+                </svg>
+            </a>
+
+            <button class="mobile-menu-toggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+
+<main>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-section" aria-labelledby="hero-title">
+
+        <!-- Hero text: sits on the white board in the photograph -->
+        <div class="hero-container">
+
+            <div class="hero-content">
+
+                <h1 id="hero-title">
+                    <span>See the</span>
+                    <span>whole range.</span>
+                    <span>Pick what fits.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Browse every product with its price and description,
+                    search by name, and open any item for the full details.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#collection" class="primary-button hero-button">
+                        Browse the collection
+                    </a>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Hero visual -->
+        <div class="hero-visual">
+
+            <img th:src="@{/images/hero-presenter.png}"
+                 alt="A smiling woman gesturing toward the collection"
+                 class="hero-image"
+                 width="880"
+                 height="586"
+                 fetchpriority="high">
+
+            <!-- Product count, held in her hand -->
+            <a href="#collection"
+               class="hero-tag hand-tag"
+               th:if="${products != null and !#lists.isEmpty(products)}">
+                <strong th:text="${#lists.size(products)}">0</strong>
+                <span th:text="${#lists.size(products) == 1 ? 'product in the shop' : 'products in the shop'}">products in the shop</span>
+            </a>
+
+        </div>
+
+        <!-- Product tiles around the photograph (decorative) -->
+        <div class="hero-floaters" aria-hidden="true">
+            <figure class="float-tile tile-heels"><img th:src="@{/images/heels.webp}" alt=""><figcaption>Fashion</figcaption></figure>
+            <figure class="float-tile tile-shoe"><img th:src="@{/images/shoe.webp}" alt=""><figcaption>Shoes</figcaption></figure>
+            <img th:src="@{/images/red-bottle.webp}" alt="" class="float-cutout cutout-bottle">
+            <img th:src="@{/images/spray-bottle.webp}" alt="" class="float-cutout cutout-spray">
+        </div>
+
+    </section>
+
+    <!-- ================= WHAT YOU GET ================= -->
+    <section class="feature-strip" aria-label="Shopping details">
+        <ul class="feature-list">
+            <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>
+                <div><strong>Clear prices</strong><span>Every price shown in FCFA</span></div>
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>
+                <div><strong>Full details</strong><span>Open any product to read more</span></div>
+            </li>
+            <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                <div><strong>Quick search</strong><span>Find items by name or description</span></div>
+            </li>
+        </ul>
+    </section>
+
+
+    <!-- ================= SHOP BY CATEGORY ================= -->
+    <section class="category-section" th:if="${categoryTiles != null and !#lists.isEmpty(categoryTiles)}">
+        <div class="section-container">
+            <h2 class="category-title">Shop by category</h2>
+            <ul class="category-grid">
+                <li th:each="tile : ${categoryTiles}">
+                    <button type="button" class="category-tile" th:attr="data-category=${tile.name()}">
+                        <span class="category-art">
+                            <img th:if="${tile.imagePath() != null}" th:src="@{'/' + ${tile.imagePath()}}" alt="" loading="lazy">
+                        </span>
+                        <strong th:text="${tile.name()}">Category</strong>
+                        <small th:text="${tile.count() + (tile.count() == 1 ? ' product' : ' products')}">1 product</small>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ================= PRODUCT COLLECTION ================= -->
+    <section class="collection-section" id="collection">
+
+        <!-- Other pages link to /#products; this alias makes those links land here -->
+        <span id="products"></span>
+
+        <div class="section-container">
+
+            <div class="section-heading">
+
+                <h2>The collection</h2>
+
+                <p>
+                    Everything we have in stock, with the details
+                    you need to choose.
+                </p>
+
+            </div>
+
+
+            <!-- Product count -->
+            <div class="collection-toolbar"
+                 th:if="${products != null and !#lists.isEmpty(products)}">
+
+                    <span class="product-count">
+                        <span th:text="${#lists.size(products)}">0</span>
+                        <span th:text="${#lists.size(products) == 1 ? 'product' : 'products'}">products</span> available
+                    </span>
+
+            </div>
+
+
+            <!-- Dynamic product grid -->
+            <div class="product-grid"
+                 th:if="${products != null and !#lists.isEmpty(products)}">
+
+                <article class="product-card"
+                         th:each="product : ${products}"
+                         th:attr="data-search=${product.name() + ' ' + product.description() + ' ' + product.categoryName()}">
+
+                    <!-- Product image -->
+                    <a th:href="@{/products/{id}(id=${product.id()})}"
+                       class="product-image-link"
+                       th:aria-label="'View ' + ${product.name()}">
+
+                        <div class="product-image-container">
+
+                            <span class="card-badge" th:text="${product.categoryName()}">Category</span>
+
+                            <img
+                                    th:if="${product.imagePath() != null and !#strings.isEmpty(product.imagePath())}"
+                                    th:src="@{'/' + ${product.imagePath()}}"
+                                    th:alt="${product.name()}"
+                                    class="product-image"
+                                    loading="lazy"
+                            >
+
+                            <!-- Image placeholder when no image exists -->
+                            <div
+                                    th:if="${product.imagePath() == null or #strings.isEmpty(product.imagePath())}"
+                                    class="product-image-placeholder media-placeholder">
+
+                                <span class="placeholder-icon"
+                                      aria-hidden="true"></span>
+
+                                <span>Image unavailable</span>
+
+                            </div>
+
+                            <span class="image-view-label">
+                                View product
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <!-- Product information -->
+                    <div class="product-information">
+
+                        <h3 class="product-name">
+                            <a th:href="@{/products/{id}(id=${product.id()})}"
+                               th:text="${product.name()}">
+                                Product name
+                            </a>
+                        </h3>
+
+                        <div class="product-card-footer">
+
+                                <span class="product-price">
+                                    <span th:text="${product.price()}">
+                                        0.00
+                                    </span>
+                                    <span class="currency">FCFA</span>
+                                </span>
+
+                            <a th:href="@{/products/{id}(id=${product.id()})}"
+                               class="product-action"
+                               aria-label="View product details">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- Empty product state -->
+            <div class="empty-state"
+                 th:if="${products == null or #lists.isEmpty(products)}">
+
+                <div class="empty-state-illustration">
+                    <span aria-hidden="true"></span>
+                </div>
+
+                <h3>No products yet</h3>
+
+                <p>
+                    Our collection is currently empty.
+                    Please check back when new products become available.
+                </p>
+
+            </div>
+
+
+            <!-- No search results state -->
+            <div class="search-empty-state" id="searchEmptyState" hidden>
+
+                <div class="empty-state-illustration">
+                    <span aria-hidden="true"></span>
+                </div>
+
+                <h3>No matching products</h3>
+
+                <p>
+                    Nothing matches that search.
+                    Try another word, or clear the search to see everything.
+                </p>
+
+                <button type="button" id="clearSearch"
+                        class="secondary-button">
+                    Clear search
+                </button>
+
+            </div>
+
+        </div>
+    </section>
+
+
+<!-- ================= ABOUT / BRAND MESSAGE ================= -->
+    <!-- ================= PROMO BAND ================= -->
+    <section class="promo-section">
+        <div class="promo-card">
+            <div class="promo-text">
+                <h2>Find what suits you.</h2>
+                <p>From fashion to everyday essentials, every item is listed with its price and full details.</p>
+                <a href="#collection" class="primary-button">Start browsing</a>
+            </div>
+            <div class="promo-art" aria-hidden="true">
+                <img th:src="@{/images/bag-girl.webp}" alt="" class="promo-girl">
+                <figure class="float-tile promo-tile"><img th:src="@{/images/phone.webp}" alt=""><figcaption>Tech</figcaption></figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+
+        <div class="about-container">
+
+            <img th:src="@{/images/cart-girl.webp}" alt="" aria-hidden="true" class="about-girl">
+
+            <h2>One place for the whole collection.</h2>
+
+            <p>
+                We bring every product together with its price and
+                description, so you can compare and choose without
+                hunting for details.
+            </p>
+
+            <a href="#collection" class="text-link">
+                Browse the collection
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <a th:href="@{/}" class="brand footer-logo">
+                <span class="brand-icon" aria-hidden="true"></span>
+
+                <span class="brand-name">
+                        <span>Your</span>
+                        <span>Store</span>
+                    </span>
+            </a>
+
+            <p>
+                Discover our collection.
+                Find the details. Make your choice.
+            </p>
+
+        </div>
+
+
+        <div class="footer-navigation">
+
+            <h3>Explore</h3>
+
+            <a href="#collection">Our Collection</a>
+            <a href="#about">About Us</a>
+
+        </div>
+
+
+        <div class="footer-navigation">
+
+            <h3>Administration</h3>
+
+            <a th:href="@{/login}">Admin Login</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            &copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span>
+            Your Store. All rights reserved.
+        </p>
+
+        <a th:href="@{/}">Back to top</a>
+
+    </div>
+
+</footer>
+
+
+<!-- Homepage JavaScript -->
+<script th:src="@{/js/index.js}" defer></script>
+
+</body>
+</html>

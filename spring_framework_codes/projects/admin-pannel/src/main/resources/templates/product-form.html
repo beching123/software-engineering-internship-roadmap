@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#D4141C">
+
+    <title th:text="${product != null ? 'Edit Product' : 'Add Product'} + ' | YOUR STORE'">
+        Product Form
+    </title>
+
+    <!-- Archivo (variable: weight + width). Falls back to system sans-serif if offline. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/product-form.css}">
+    <script th:src="@{/js/product-form.js}" defer></script>
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="site-header">
+
+    <div class="header-container">
+
+        <a th:href="@{/}" class="brand" aria-label="Your Store homepage">
+            <span class="brand-icon" aria-hidden="true"></span>
+
+            <span class="brand-name">
+                <span>Your</span>
+                <span>Store</span>
+            </span>
+        </a>
+
+        <a th:href="@{/}" class="secondary-button button-compact back-link">Back to store</a>
+
+    </div>
+
+</header>
+
+<main class="form-page">
+
+    <!-- Page introduction -->
+    <section class="page-intro">
+
+        <h1 th:text="${product != null ? 'Edit product' : 'Add a new product'}">
+            Add a new product
+        </h1>
+
+        <p>
+            Provide the details below to manage your product collection.
+        </p>
+
+    </section>
+
+    <!-- Form layout -->
+    <section class="form-layout">
+
+        <form
+                th:object="${productRequest}"
+                th:action="${product != null ? '/admin/products/' + product.id() : '/admin/products'}"
+                method="post"
+                enctype="multipart/form-data"
+                class="product-form"
+                id="productForm">
+
+            <!-- CSRF protection -->
+            <input
+                    type="hidden"
+                    th:name="${_csrf.parameterName}"
+                    th:value="${_csrf.token}">
+
+            <!-- Product information -->
+            <div class="form-section">
+
+                <div class="section-heading">
+                    <h2>Basic information</h2>
+                    <p>Tell us about the product.</p>
+                </div>
+
+                <div class="form-group">
+
+                    <label for="name">Product name</label>
+
+                    <input
+                            type="text"
+                            id="name"
+                            th:field="*{name}"
+                            placeholder="e.g. Classic leather handbag"
+                            required>
+
+                    <small
+                            class="field-error"
+                            th:if="${#fields.hasErrors('name')}"
+                            th:errors="*{name}">
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="description">Description</label>
+
+                    <textarea
+                            id="description"
+                            th:field="*{description}"
+                            rows="6"
+                            placeholder="Describe the product, its features and details..."
+                            required></textarea>
+
+                    <small
+                            class="field-error"
+                            th:if="${#fields.hasErrors('description')}"
+                            th:errors="*{description}">
+                    </small>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="price">Price (FCFA)</label>
+
+                        <input
+                                type="number"
+                                id="price"
+                                th:field="*{price}"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="e.g. 15000"
+                                required>
+
+                        <small
+                                class="field-error"
+                                th:if="${#fields.hasErrors('price')}"
+                                th:errors="*{price}">
+                        </small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="categoryId">Category</label>
+
+                        <select
+                                id="categoryId"
+                                th:field="*{categoryId}"
+                                required>
+
+                            <option value="">Select a category</option>
+
+                            <option
+                                    th:each="category : ${categories}"
+                                    th:value="${category.id()}"
+                                    th:text="${category.name()}">
+                            </option>
+
+                        </select>
+
+                        <small
+                                class="field-error"
+                                th:if="${#fields.hasErrors('categoryId')}"
+                                th:errors="*{categoryId}">
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Image upload -->
+            <div class="form-section">
+
+                <div class="section-heading">
+                    <h2>Product image</h2>
+                    <p>Choose a clear image for your product.</p>
+                </div>
+
+                <div class="image-upload-area" id="imageUploadArea">
+
+                    <input
+                            type="file"
+                            id="image"
+                            th:field="*{image}"
+                            accept="image/png,image/jpeg,image/webp"
+                            hidden>
+
+                    <div class="upload-content" id="uploadContent">
+
+                        <div class="upload-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2.4">
+                                <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"></path>
+                            </svg>
+                        </div>
+
+                        <h3>Upload product image</h3>
+
+                        <p>
+                            Drag and drop an image here or
+                            <button
+                                    type="button"
+                                    class="browse-button"
+                                    id="browseButton">
+                                browse files
+                            </button>
+                        </p>
+
+                        <small>JPG, PNG or WEBP</small>
+
+                    </div>
+
+                    <div class="image-preview" id="imagePreview" hidden>
+
+                        <img
+                                id="previewImage"
+                                src=""
+                                alt="Product image preview">
+
+                        <button
+                                type="button"
+                                id="removeImage"
+                                class="remove-image">
+                            Remove image
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p
+                        class="existing-image-note"
+                        th:if="${product != null}">
+                    Leave the image unchanged if you don't want to upload a replacement.
+                </p>
+
+                <small
+                        class="field-error"
+                        th:if="${#fields.hasErrors('image')}"
+                        th:errors="*{image}">
+                </small>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+
+                <a th:href="@{/}" class="secondary-button cancel-button">
+                    Cancel
+                </a>
+
+                <button type="submit" class="primary-button submit-button" id="submitButton">
+
+                    <span th:text="${product != null ? 'Save changes' : 'Add product'}">
+                        Add product
+                    </span>
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- Side information -->
+        <aside class="form-sidebar">
+
+            <div class="sidebar-card">
+
+                <span class="sidebar-icon" aria-hidden="true"></span>
+
+                <h3>Make every detail count.</h3>
+
+                <p>
+                    Clear product names, helpful descriptions and quality
+                    images make your collection easier to explore.
+                </p>
+
+            </div>
+
+            <div class="sidebar-tip">
+
+                <h3>Image tip</h3>
+
+                <p>
+                    Use a clear, well-lit image that shows the product
+                    properly. Avoid blurry or heavily cropped pictures.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+</main>
+
+<footer class="page-footer">
+    <span>© <span id="currentYear"></span> YOUR STORE</span>
+    <span>Product management workspace</span>
+</footer>
+
+</body>
+</html>

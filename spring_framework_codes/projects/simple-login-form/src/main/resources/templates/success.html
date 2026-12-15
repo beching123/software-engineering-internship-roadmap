@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Sent | Buyam</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --red: #FF1515;
+            --dark-red: #BC2F2C;
+            --black: #111111;
+            --grey: #F1F1F1;
+            --white: #FFFFFF;
+            --text: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--grey);
+            color: var(--black);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HEADER */
+
+        header {
+            background: var(--black);
+            color: var(--white);
+            padding: 20px 7%;
+        }
+
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .logo span {
+            color: var(--red);
+        }
+
+        /* SUCCESS CONTENT */
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .success-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 560px;
+            padding: 55px 45px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            background: #FFF0F0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 28px;
+            color: var(--red);
+            font-size: 38px;
+            font-weight: 600;
+        }
+
+        .eyebrow {
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+        }
+
+        h1 {
+            font-size: clamp(29px, 5vw, 38px);
+            line-height: 1.25;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+        }
+
+        h1 span {
+            color: var(--red);
+        }
+
+        .message {
+            color: var(--text);
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .message strong {
+            color: var(--black);
+        }
+
+        .success-note {
+            background: #F7F7F7;
+            border-left: 3px solid var(--red);
+            padding: 13px 16px;
+            font-size: 12px;
+            color: var(--text);
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            padding: 14px 27px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--dark-red);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--black);
+            color: #AAAAAA;
+            padding: 25px 7%;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        footer span {
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .success-card {
+                padding: 40px 23px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="https://buyam.co" class="logo">buyam<span>.</span></a>
+    </nav>
+</header>
+
+<main>
+    <section class="success-card">
+
+        <div class="success-icon">✓</div>
+
+        <p class="eyebrow">MESSAGE RECEIVED</p>
+
+        <h1>Thank you for reaching out<span>!</span></h1>
+
+        <p class="message">
+            Hello
+            <strong th:text="${uname} ?: 'there'">there</strong>,
+            your message has been successfully submitted.
+            We appreciate you taking the time to contact us.
+        </p>
+
+        <div class="success-note">
+            Your submission has been received. We'll get back to you
+            as soon as possible.
+        </div>
+
+        <a th:href="@{/contacts}" class="back-btn">
+            Send Another Message
+        </a>
+
+    </section>
+</main>
+
+<footer>
+    © 2026 <span>Buyam.</span> All rights reserved.
+</footer>
+
+</body>
+</html>

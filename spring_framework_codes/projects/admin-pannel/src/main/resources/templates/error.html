@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#D4141C">
+
+    <title>Something went wrong | YOUR STORE</title>
+
+    <!-- Archivo (variable: weight + width). Falls back to system sans-serif if offline. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/error.css}">
+    <script th:src="@{/js/error.js}" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="header-container">
+
+        <a th:href="@{/}" class="brand" aria-label="Your Store homepage">
+            <span class="brand-icon" aria-hidden="true"></span>
+
+            <span class="brand-name">
+                <span>Your</span>
+                <span>Store</span>
+            </span>
+        </a>
+
+    </div>
+
+</header>
+
+<main class="error-page">
+
+    <section class="error-content">
+
+        <div class="error-illustration" aria-hidden="true">
+            <span class="illustration-circle"></span>
+            <span class="illustration-symbol">!</span>
+        </div>
+
+        <div class="error-text">
+
+            <h1>We couldn't complete your request.</h1>
+
+            <p class="error-description">
+                Something unexpected happened while processing your request.
+                Please try again or return to the store.
+            </p>
+
+            <div class="error-message" th:if="${errorMessage != null}">
+                <span class="message-label">Details</span>
+                <p th:text="${errorMessage}">
+                    An unexpected error occurred.
+                </p>
+            </div>
+
+            <div class="error-actions">
+
+                <a th:href="@{/}" class="primary-button">
+                    Return to the store
+                </a>
+
+                <button
+                        type="button"
+                        class="secondary-button"
+                        id="retryButton">
+                    Try again
+                </button>
+
+            </div>
+
+            <p class="support-note">
+                If the problem continues, please try again later.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="page-footer">
+    <span>© <span id="currentYear"></span> YOUR STORE</span>
+    <span>Thank you for your patience.</span>
+</footer>
+
+</body>
+</html>

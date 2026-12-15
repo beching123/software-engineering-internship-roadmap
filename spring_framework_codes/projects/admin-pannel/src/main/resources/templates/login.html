@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#D4141C">
+
+    <title>Sign in | Your Store</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+
+    <link rel="stylesheet" th:href="@{/css/ui.css}">
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <script th:src="@{/js/login.js}" defer></script>
+</head>
+
+<body>
+
+<div class="auth-shell">
+
+    <!-- Form side -->
+    <main class="auth-panel">
+
+        <a th:href="@{/}" class="brand" aria-label="Your Store, home">
+            <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true">
+                <path d="M0 8 8 0h22v30H0Z" fill="#D4141C"/>
+                <circle cx="15" cy="9" r="3" fill="#fff"/>
+            </svg>
+            <span class="brand-name">Your Store</span>
+        </a>
+
+        <div class="auth-card">
+
+            <div class="auth-heading">
+                <h1>Sign in</h1>
+                <p>Manage your products and categories.</p>
+            </div>
+
+            <div class="alert alert-error" role="alert" th:if="${param.error}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 7v6M12 16.5v.01"/>
+                </svg>
+                <span>That username or password is not right. Check both and try again.</span>
+            </div>
+
+            <div class="alert alert-info" role="status" th:if="${param.logout}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="m8 12.5 3 3 5-6"/>
+                </svg>
+                <span>You are signed out.</span>
+            </div>
+
+            <form id="loginForm" th:action="@{/login}" method="post">
+
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input class="input" type="text" id="username" name="username"
+                           autocomplete="username" autocapitalize="none" spellcheck="false"
+                           required autofocus>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="password-field">
+                        <input class="input" type="password" id="password" name="password"
+                               autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" id="passwordToggle"
+                                aria-controls="password" aria-pressed="false">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-red login-button">Sign in</button>
+
+            </form>
+
+        </div>
+
+        <a th:href="@{/}" class="auth-back">Back to the shop</a>
+
+    </main>
+
+    <!-- Brand side -->
+    <aside class="auth-art" aria-hidden="true">
+
+        <div class="hangtag art-tag">
+            <span class="hangtag-string"></span>
+            <div class="hangtag-card">
+                <span class="hangtag-currency">Staff</span>
+                <span class="hangtag-amount">Back office</span>
+            </div>
+        </div>
+
+        <p class="auth-art-copy">Add products, organise categories and keep the shelf up to date.</p>
+
+    </aside>
+
+</div>
+
+</body>
+</html>

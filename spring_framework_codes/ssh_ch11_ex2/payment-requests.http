@@ -1,0 +1,17 @@
+### Create a payment (expect 201)
+POST http://localhost:8081/payments
+Content-Type: application/json
+
+{
+  "order-Id": "ORD-1001",
+  "amount": 15000,
+  "currency": "XAF"
+}
+
+### Look up a payment (replace the id with one from the first call)
+GET  http://localhost:8081/payments/PAY-3F9A1C2B
+Accept: application/json
+
+### Unknown payment (expect 404)
+GET http://localhost:8081/payments/PAY-UNKOWN
+Accept: application/json
