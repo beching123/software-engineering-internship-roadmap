@@ -101,8 +101,8 @@ public class CategoryService {
         } catch (RuntimeException exception) {
             removeNewEmptyFolder(categoryPath, folderExisted, exception);
             throw new CategoryNotCreatedException(
-                    "The category could not be saved.",
-                    exception
+                            "The category could not be saved.",
+                            exception
             );
         }
     }
